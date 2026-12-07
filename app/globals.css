@@ -98,3 +98,13 @@ body {
     animation: none;
   }
 }
+
+/* Anchored sections land below the fixed bar, not under it. */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
