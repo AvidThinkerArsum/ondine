@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { LAYERS, VARIANTS } from "@/lib/variants";
 import { Watch3D } from "@/components/watch/Watch";
 import { Gears } from "@/components/Gears";
-import { Words, Rise } from "@/components/ui/Reveal";
 
 // Callout anchor positions (% of the watch column) once the layers are spread.
 const CALLOUTS: Record<string, { side: "left" | "right"; top: string }> = {
@@ -54,35 +53,39 @@ export function Hero() {
       <div className={`grain vignette relative overflow-hidden bg-[radial-gradient(ellipse_at_62%_40%,#4a1520_0%,#2a0e15_45%,#150508_100%)] ${reduce ? "min-h-screen" : "sticky top-0 h-screen"}`}>
         <Gears progress={scrollYProgress} mx={mx} my={my} />
 
-        <div className="relative mx-auto grid h-full max-w-[1500px] grid-cols-1 items-center gap-6 px-6 pt-24 sm:px-10 lg:grid-cols-12 lg:pt-20">
-          {/* Copy */}
+        <div className="relative mx-auto grid h-full max-w-[1500px] grid-cols-1 content-start items-center gap-2 px-6 pt-20 sm:gap-6 sm:px-10 sm:pt-24 lg:grid-cols-12 lg:content-center lg:pt-20">
+          {/* Copy: rendered visible from the first paint (CSS-only entrance), never gated on scroll or hydration */}
           <motion.div style={{ opacity: copyFade }} className="relative z-10 lg:col-span-5">
-            <Rise>
-              <p className="eyebrow text-gold-light/70">The world within Ondine</p>
-            </Rise>
-            <h1 className="display mt-6 text-[4.6rem] leading-[0.92] text-cream sm:text-8xl lg:text-[7.4rem]">
-              <Words text="Time," />
+            <p className="hero-in eyebrow text-gold-light/80">Hand-wound in Geneva · Finished to order</p>
+            <h1 className="hero-in display mt-4 text-[3.5rem] leading-[0.92] text-cream sm:mt-6 sm:text-8xl lg:text-[7.4rem]" style={{ animationDelay: "80ms" }}>
+              Time,
               <br />
-              <Words italic="taken apart." delay={0.2} />
+              <em>taken apart.</em>
             </h1>
-            <Rise delay={0.45} className="mt-8 max-w-xs text-[15px] leading-relaxed text-cream/75">
-              An extraordinary world of detail. Every layer hand-finished, then brought together by you.
-            </Rise>
-            <Rise delay={0.6} className="mt-8">
-              <a href="#collection" className="group inline-flex items-center gap-3 border-b border-gold/40 pb-2 text-sm text-cream transition hover:border-gold">
-                Discover the collection <span className="text-[0.7rem] transition group-hover:translate-x-1">↗</span>
+            <p className="hero-in mt-5 max-w-sm text-[15px] leading-relaxed text-cream/80 sm:mt-8" style={{ animationDelay: "160ms" }}>
+              A hand-wound watch in three expressions, every layer finished by hand in our atelier. From CHF&nbsp;14,900, made for you in twelve weeks.
+            </p>
+            <div className="hero-in mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-9" style={{ animationDelay: "240ms" }}>
+              <a
+                href="#enquiry"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-gold px-7 text-sm font-medium text-bordeaux-deep transition hover:bg-gold-light"
+              >
+                Private enquiry <span aria-hidden className="text-[0.7rem]">↗</span>
               </a>
-            </Rise>
+              <a href="#collection" className="group inline-flex min-h-11 items-center gap-3 border-b border-gold/40 text-sm text-cream transition hover:border-gold">
+                Discover the collection <span aria-hidden className="text-[0.7rem] transition group-hover:translate-x-1">→</span>
+              </a>
+            </div>
           </motion.div>
 
           {/* The object */}
-          <div className="relative mx-auto h-[62vh] w-full max-w-[440px] lg:col-span-7 lg:h-[86vh] lg:max-w-none">
+          <div className="relative mx-auto h-[38vh] w-full max-w-[440px] sm:h-[52vh] lg:col-span-7 lg:h-[86vh] lg:max-w-none">
             <Watch3D
               spread={spread}
               variant={VARIANTS.nocturne}
               tiltX={tiltX}
               tiltY={tiltY}
-              className="mx-auto h-full w-[min(100%,calc(86vh*0.625))]"
+              className="mx-auto h-full w-[min(100%,calc(38vh*0.625))] sm:w-[min(100%,calc(52vh*0.625))] lg:w-[min(100%,calc(86vh*0.625))]"
             />
 
             {/* Callouts */}
