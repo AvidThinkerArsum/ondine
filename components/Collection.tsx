@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { VARIANTS } from "@/lib/variants";
 import { WatchFlat } from "@/components/watch/Watch";
 import { Rise, Words } from "@/components/ui/Reveal";
+import { EXPRESSION_EVENT } from "@/components/EnquiryForm";
 
 const ORDER = [VARIANTS.nocturne, VARIANTS.ivoire, VARIANTS.celeste];
 
@@ -18,7 +19,7 @@ export function Collection() {
             <Words text="One" italic="sensibility." delay={0.15} />
           </h2>
           <Rise delay={0.3} className="max-w-xs text-[14px] leading-relaxed text-ink-2 lg:text-right">
-            A different shade of the same conviction. Choose the one that feels like you.
+            The same 38.5 mm case and hand-wound calibre, in three different moods. Every price includes the strap, the box and the first service.
           </Rise>
         </div>
 
@@ -27,6 +28,8 @@ export function Collection() {
             <Rise key={v.key} delay={i * 0.12}>
               <motion.a
                 href="#enquiry"
+                onClick={() => window.dispatchEvent(new CustomEvent(EXPRESSION_EVENT, { detail: v.key }))}
+                aria-label={`${v.name}, from CHF ${v.price}. Enquire about the ${v.name}`}
                 whileHover={{ y: -10 }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
                 className="group relative block overflow-hidden bg-[linear-gradient(180deg,#e9e2d6,#d9d0c1)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
@@ -42,12 +45,18 @@ export function Collection() {
                     <WatchFlat variant={v} className="h-full w-full transition duration-700 group-hover:scale-[1.03]" />
                   </div>
                 </div>
-                <div className="flex items-end justify-between border-t border-ink/10 px-6 py-5">
-                  <div>
+                <div className="border-t border-ink/10 px-6 py-5">
+                  <div className="flex items-baseline justify-between gap-4">
                     <p className="display text-3xl">{v.name}</p>
-                    <p className="mt-1 text-[11px] text-ink-2">{v.line}</p>
+                    <p className="text-right text-[12px] text-ink-2">
+                      from <span className="text-[15px] text-ink">CHF {v.price}</span>
+                    </p>
                   </div>
-                  <span className="text-xs text-ink-2">Discover</span>
+                  <p className="mt-1 text-[11px] text-ink-2">{v.line}</p>
+                  <p className="mt-0.5 text-[11px] text-ink-2">{v.spec}</p>
+                  <p className="mt-4 inline-flex items-center gap-2 text-xs text-ink">
+                    Enquire about the {v.name} <span aria-hidden className="text-[0.65rem] transition group-hover:translate-x-1">→</span>
+                  </p>
                 </div>
               </motion.a>
             </Rise>

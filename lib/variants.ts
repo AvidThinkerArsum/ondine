@@ -4,6 +4,8 @@ export type Variant = {
   key: "nocturne" | "ivoire" | "celeste";
   name: string;
   line: string;
+  price: string; // "from" price, CHF
+  spec: string; // case metal and the one complication
   dial: [string, string]; // center, edge
   dialText: string;
   hands: Metal;
@@ -21,6 +23,8 @@ export const VARIANTS: Record<Variant["key"], Variant> = {
     key: "nocturne",
     name: "Nocturne",
     line: "Bordeaux sunburst · rose gold",
+    price: "21,500",
+    spec: "18k rose gold case · small seconds",
     dial: ["#8a1c2c", "#2a0509"],
     dialText: "#f1d7a8",
     hands: ROSE,
@@ -31,6 +35,8 @@ export const VARIANTS: Record<Variant["key"], Variant> = {
     key: "ivoire",
     name: "Ivoire",
     line: "Grained ivory · steel",
+    price: "14,900",
+    spec: "Polished steel case · small seconds",
     dial: ["#f6efe0", "#c8bda6"],
     dialText: "#2a2622",
     hands: { light: "#4a4a4c", mid: "#232326", dark: "#0b0b0c" },
@@ -41,6 +47,8 @@ export const VARIANTS: Record<Variant["key"], Variant> = {
     key: "celeste",
     name: "Céleste",
     line: "Midnight aventurine · rose gold · moonphase",
+    price: "32,800",
+    spec: "18k rose gold case · moonphase, hand-set",
     dial: ["#25366e", "#070c22"],
     dialText: "#e9d6ac",
     hands: GOLD,
