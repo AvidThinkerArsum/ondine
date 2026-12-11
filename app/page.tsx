@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Maison } from "@/components/Maison";
 import { Inner } from "@/components/Inner";
 import { Collection } from "@/components/Collection";
+import { Commission } from "@/components/Commission";
 import { Enquiry } from "@/components/Enquiry";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <Maison />
       <Inner />
       <Collection />
+      <Commission />
       <Enquiry />
     </main>
   );
