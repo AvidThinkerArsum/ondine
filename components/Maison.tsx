@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { VARIANTS } from "@/lib/variants";
 import { MovementLayer } from "@/components/watch/Watch";
@@ -9,8 +9,9 @@ import { Rise, Words } from "@/components/ui/Reveal";
 export function Maison() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const zoom = useTransform(scrollYProgress, [0, 1], [1.05, 1.25]);
+  const reduce = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, -40]);
+  const zoom = useTransform(scrollYProgress, [0, 1], reduce ? [1.1, 1.1] : [1.05, 1.25]);
 
   return (
     <section ref={ref} className="relative bg-cream text-ink">

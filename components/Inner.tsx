@@ -12,8 +12,8 @@ export function Inner() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const zero = useMotionValue(0);
-  const pedestalY = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const watchY = useTransform(scrollYProgress, [0, 1], [90, -90]);
+  const pedestalY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -60]);
+  const watchY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [90, -90]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);

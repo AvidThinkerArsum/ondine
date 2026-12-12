@@ -28,6 +28,9 @@ export function Hero() {
   const copyFade = useTransform(scrollYProgress, [0, 0.3, 1], [1, 0.62, 0.62]);
   const cueApart = useTransform(scrollYProgress, [0, 0.1, 0.92, 1], [1, 0, 0, 1]);
   const cueTogether = useTransform(scrollYProgress, [0, 0.28, 0.4, 0.78, 0.88, 1], [0, 0, 1, 1, 0, 0]);
+  // The two cues share one spot: hide whichever is faded out so it can't be tabbed to or catch the click.
+  const apartVis = useTransform(cueApart, (v) => (v > 0.4 ? "visible" : "hidden"));
+  const togetherVis = useTransform(cueTogether, (v) => (v > 0.4 ? "visible" : "hidden"));
 
   // Mouse → gentle tilt on the object and parallax on the gears.
   const mx = useMotionValue(0);
@@ -119,7 +122,7 @@ export function Hero() {
             </div>
             <div className="relative hidden h-12 w-64 sm:block">
               <motion.button
-                style={{ opacity: cueApart }}
+                style={{ opacity: cueApart, visibility: apartVis }}
                 onClick={() => scrollToProgress(0.5)}
                 className="absolute right-0 top-0 flex items-center gap-3 text-xs text-cream/80 transition hover:text-cream"
               >
@@ -127,7 +130,7 @@ export function Hero() {
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-cream/30 text-[0.7rem]">↘</span>
               </motion.button>
               <motion.button
-                style={{ opacity: cueTogether }}
+                style={{ opacity: cueTogether, visibility: togetherVis }}
                 onClick={() => scrollToProgress(1)}
                 className="absolute right-0 top-0 flex items-center gap-3 text-xs text-cream/80 transition hover:text-cream"
               >

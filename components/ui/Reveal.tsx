@@ -5,6 +5,8 @@ import { type ReactNode } from "react";
 
 // Word-by-word reveal. The parent is what gets observed — the words themselves
 // start clipped by overflow-hidden, so observing them directly never fires.
+// Screen readers get one plain copy (sr-only); the animated word spans are aria-hidden
+// so headings are never read twice or word by word.
 export function Words({
   text,
   italic,
@@ -21,10 +23,13 @@ export function Words({
     ...(text ? text.split(" ") : []).map((w) => ({ w, em: false })),
     ...(italic ? italic.split(" ") : []).map((w) => ({ w, em: true })),
   ];
+  const plain = `${text ?? ""} ${italic ?? ""}`.trim();
   return (
+    <>
+    <span className="sr-only">{plain}</span>
     <motion.span
+      aria-hidden
       className={className}
-      aria-label={`${text ?? ""} ${italic ?? ""}`.trim()}
       initial={reduce ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, margin: "-10% 0px" }}
@@ -44,6 +49,7 @@ export function Words({
         </span>
       ))}
     </motion.span>
+    </>
   );
 }
 

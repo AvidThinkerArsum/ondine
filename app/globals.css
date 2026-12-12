@@ -108,3 +108,13 @@ section[id] {
     scroll-margin-top: 5rem;
   }
 }
+
+/* Visible keyboard focus everywhere, in the maison's gold. */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
