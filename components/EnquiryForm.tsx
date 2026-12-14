@@ -22,6 +22,7 @@ export function EnquiryForm() {
   const [sent, setSent] = useState<{ name: string; expression: string } | null>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const refocusForm = useRef(false);
 
   useEffect(() => {
     const onPick = (e: Event) => {
@@ -38,6 +39,11 @@ export function EnquiryForm() {
 
   useEffect(() => {
     if (sent) successRef.current?.focus();
+    else if (refocusForm.current) {
+      // The "Write another enquiry" button unmounted; give focus back to the form.
+      refocusForm.current = false;
+      formRef.current?.querySelector<HTMLElement>("#enq-name")?.focus();
+    }
   }, [sent]);
 
   function validate(): Errors {
@@ -68,6 +74,7 @@ export function EnquiryForm() {
     setExpression("");
     setMessage("");
     setErrors({});
+    refocusForm.current = true;
     setSent(null);
   }
 
