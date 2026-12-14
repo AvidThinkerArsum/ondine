@@ -23,7 +23,7 @@ export function Nav() {
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-3 sm:h-20 sm:px-8">
-        <a href="#collection" className="pointer-events-auto flex min-h-11 items-center gap-3 px-2 text-xs tracking-wide">
+        <a href="#collection" className="pointer-events-auto flex min-h-11 min-w-11 items-center gap-3 px-2 text-xs tracking-wide">
           <span aria-hidden className="flex flex-col gap-[5px]">
             <span className="block h-px w-6 bg-current" />
             <span className="block h-px w-6 bg-current" />

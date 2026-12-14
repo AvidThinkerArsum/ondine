@@ -21,8 +21,14 @@ npm run dev -- -p 3002
 | Hero: pinned 400vh scroll, apart → hold → together, callouts, cues | `components/Hero.tsx` |
 | Parallax background gears (scroll-turned, mouse-shifted) | `components/Gears.tsx` |
 | Maison (macro study), Inner world (pedestal), Collection, Enquiry | `components/*.tsx` |
+| What the price includes, and common questions | `components/Commission.tsx` |
+| Private enquiry form (validates and confirms locally; sends nothing) | `components/EnquiryForm.tsx` |
 
 ## Notes
+
+- The hero promise and CTA use a CSS-only entrance (`.hero-in` in `app/globals.css`), so they paint with the HTML instead of waiting for scroll reveals or hydration.
+- Collection cards fire an `ondine:expression` event so the enquiry form opens with that expression chosen.
+- Prices, quotes and people are sample content. The form never sends data.
 
 - All SVG coordinates are rounded (`rd()` in `lib/geometry.ts`) so server and client render identical markup — unrounded floats caused React hydration warnings.
 - Verified frame-by-frame at 1440×900 and 390×844 with a headless Playwright scroll script (kept outside the repo).

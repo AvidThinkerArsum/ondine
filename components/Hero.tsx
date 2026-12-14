@@ -82,13 +82,13 @@ export function Hero() {
           </motion.div>
 
           {/* The object */}
-          <div className="relative mx-auto h-[38vh] w-full max-w-[440px] sm:h-[52vh] lg:col-span-7 lg:h-[86vh] lg:max-w-none">
+          <div className="relative mx-auto h-[38vh] w-full max-w-[440px] sm:h-[46vh] lg:col-span-7 lg:h-[86vh] lg:max-w-none">
             <Watch3D
               spread={spread}
               variant={VARIANTS.nocturne}
               tiltX={tiltX}
               tiltY={tiltY}
-              className="mx-auto h-full w-[min(100%,calc(38vh*0.625))] sm:w-[min(100%,calc(52vh*0.625))] lg:w-[min(100%,calc(86vh*0.625))]"
+              className="mx-auto h-full w-[min(100%,calc(38vh*0.625))] sm:w-[min(100%,calc(46vh*0.625))] lg:w-[min(100%,calc(86vh*0.625))]"
             />
 
             {/* Callouts */}
@@ -114,7 +114,7 @@ export function Hero() {
         </div>
 
         {/* Bottom bar */}
-        <div className="absolute inset-x-0 bottom-0 z-10 hidden sm:block">
+        <div className="absolute inset-x-0 bottom-0 z-10 hidden lg:block">
           <div className="mx-auto flex max-w-[1500px] items-end justify-between px-6 pb-7 sm:px-10">
             <div className="flex items-center gap-4 text-cream/70">
               <span className="h-px w-8 bg-gold/60" />

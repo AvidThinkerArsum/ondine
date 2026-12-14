@@ -34,7 +34,7 @@ export function Maison() {
             <p>Ondine belongs to the latter. An expression of quiet individuality, where every curve, surface, and shade invites a closer look.</p>
           </Rise>
           <Rise delay={0.5} className="mt-10">
-            <a href="#inner" className="group inline-flex items-center gap-3 text-sm text-ink">
+            <a href="#inner" className="group inline-flex min-h-11 items-center gap-3 text-sm text-ink">
               Look a little closer <span className="text-[0.7rem] transition group-hover:translate-x-1">↗</span>
             </a>
           </Rise>
